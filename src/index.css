@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   /* Brand Palette */
   --color-brand-forest: #0E3A23;
@@ -65,11 +67,61 @@
   --transition-duration-surface-enter: 240ms;
 }
 
+/* Dark Theme Overrides (toggled via html.dark) */
+html.dark {
+  color-scheme: dark;
+  --color-light-primary: #86CFA0;
+  --color-light-on-primary: #071A10;
+  --color-light-primary-container: #A6DFBA;
+  --color-light-on-primary-container: #071A10;
+  --color-light-secondary: #A9BBA9;
+  --color-light-on-secondary: #0F1D14;
+  --color-light-secondary-container: #1F3B2B;
+  --color-light-on-secondary-container: #D3EBD9;
+  --color-light-tertiary: #E6B9BE;
+  --color-light-on-tertiary: #3A151B;
+  --color-light-tertiary-container: #4E2228;
+  --color-light-on-tertiary-container: #F7DADF;
+  --color-light-error: #FFB4AB;
+  --color-light-on-error: #410002;
+  --color-light-error-container: #5F1B18;
+  --color-light-on-error-container: #FFDAD6;
+  --color-light-background: #0F1612;
+  --color-light-on-background: #ECF1EC;
+  --color-light-surface: #0F1612;
+  --color-light-surface-dim: #0B110D;
+  --color-light-surface-bright: #222F27;
+  --color-light-surface-container-lowest: #16201A;
+  --color-light-surface-container-low: #121A15;
+  --color-light-surface-container: #1C2821;
+  --color-light-surface-container-high: #233129;
+  --color-light-surface-container-highest: #2A3A31;
+  --color-light-on-surface: #ECF1EC;
+  --color-light-surface-variant: #223027;
+  --color-light-on-surface-variant: #B5C2B7;
+  --color-light-outline: #6E8073;
+  --color-light-outline-variant: #2D3D33;
+  --color-light-inverse-surface: #ECF1EC;
+  --color-light-inverse-on-surface: #1A1C1A;
+  --color-light-inverse-primary: #0E3A23;
+}
+
+/* Deep forest brand surface that stays dignified dark green in both light & dark themes */
+.surface-brand-band {
+  background-color: #0E3A23;
+  color: #FFFFFF;
+}
+
+html.dark .surface-brand-band {
+  background-color: #0B2618;
+  color: #ECF1EC;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #F9FAF5;
-    color: #1A1C1A;
+    background-color: var(--color-light-background);
+    color: var(--color-light-on-background);
     font-family: "Lato", system-ui, -apple-system, sans-serif;
   }
 

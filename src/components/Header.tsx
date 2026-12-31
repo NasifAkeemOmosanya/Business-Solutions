@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, X } from 'lucide-react';
 import { FIRM_INFO, PageRoute, ROUTE_PATHS } from '../data/firmData';
 import { BrandMark } from './BrandMark';
 
 interface HeaderProps {
   activeRoute: PageRoute;
   onNavigate: (route: PageRoute) => void;
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
 }
 
 const NAV_LINKS: { route: PageRoute; label: string }[] = [
@@ -17,8 +19,9 @@ const NAV_LINKS: { route: PageRoute; label: string }[] = [
   { route: 'contact', label: 'Contact' },
 ];
 
-export function Header({ activeRoute, onNavigate }: HeaderProps) {
+export function Header({ activeRoute, onNavigate, theme, onToggleTheme }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const isDark = theme === 'dark';
 
   useEffect(() => {
     setMobileOpen(false);
@@ -46,10 +49,10 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
         <a
           href={ROUTE_PATHS.home}
           onClick={(e) => handleClick(e, 'home')}
-          className="flex items-center gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm"
+          className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm"
         >
           <BrandMark size="md" />
-          <span className="font-headline text-[15px] sm:text-base font-bold text-light-primary tracking-tight whitespace-nowrap shrink-0">
+          <span className="font-headline text-[14px] sm:text-base font-bold text-light-primary tracking-tight whitespace-nowrap truncate">
             {FIRM_INFO.name}
           </span>
         </a>
@@ -75,7 +78,25 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
           })}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-3 shrink-0">
+        <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            aria-pressed={isDark}
+            title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            className={`inline-flex items-center justify-center w-10 h-10 rounded border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 shrink-0 ${
+              isDark
+                ? 'border-light-primary bg-light-secondary-container text-light-primary hover:bg-light-surface-container-high'
+                : 'border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary hover:text-light-primary'
+            }`}
+          >
+            <Moon
+              className={`w-[18px] h-[18px] transition-transform duration-200 ${isDark ? 'fill-current -rotate-12' : 'fill-none'}`}
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+          </button>
           <a
             href={ROUTE_PATHS.book}
             onClick={(e) => handleClick(e, 'book')}
@@ -102,20 +123,40 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
           </a>
         </div>
 
-        <button
-          type="button"
-          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-nav-drawer"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary shrink-0"
-        >
-          {mobileOpen ? (
-            <X className="w-5 h-5" aria-hidden="true" />
-          ) : (
-            <Menu className="w-5 h-5" aria-hidden="true" />
-          )}
-        </button>
+        <div className="lg:hidden flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            aria-pressed={isDark}
+            title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            className={`inline-flex items-center justify-center w-11 h-11 rounded border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary shrink-0 ${
+              isDark
+                ? 'border-light-primary bg-light-secondary-container text-light-primary'
+                : 'border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary hover:text-light-primary'
+            }`}
+          >
+            <Moon
+              className={`w-5 h-5 transition-transform duration-200 ${isDark ? 'fill-current -rotate-12' : 'fill-none'}`}
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+          </button>
+          <button
+            type="button"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex items-center justify-center w-11 h-11 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary shrink-0"
+          >
+            {mobileOpen ? (
+              <X className="w-5 h-5" aria-hidden="true" />
+            ) : (
+              <Menu className="w-5 h-5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
 
       {mobileOpen && (

@@ -125,14 +125,14 @@ export function AssistantChatbot({ onNavigate }: AssistantChatbotProps) {
           aria-label="Chat Support"
           className="w-[calc(100vw-2rem)] max-w-sm sm:w-96 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col shadow-lg animate-ka-enter"
         >
-          <div className="bg-light-primary text-light-on-primary px-4 py-3 flex items-center justify-between gap-3">
+          <div className="surface-brand-band px-4 py-3 flex items-center justify-between gap-3 border-b border-white/10">
             <div className="flex items-center gap-2.5 min-w-0">
               <MessageSquare className="w-5 h-5 shrink-0 text-brand-mint" strokeWidth={1.75} aria-hidden="true" />
               <div className="flex flex-col min-w-0">
-                <span className="font-headline type-title-md leading-tight truncate">
+                <span className="font-headline type-title-md leading-tight truncate text-white">
                   Chat Support
                 </span>
-                <span className="type-label-sm text-light-on-primary/80">
+                <span className="type-label-sm text-white/80">
                   Client Support Desk
                 </span>
               </div>
@@ -141,7 +141,7 @@ export function AssistantChatbot({ onNavigate }: AssistantChatbotProps) {
               type="button"
               aria-label="Close chat support"
               onClick={() => setOpen(false)}
-              className="inline-flex items-center justify-center w-8 h-8 rounded border border-white/20 text-light-on-primary hover:bg-light-primary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-mint shrink-0"
+              className="inline-flex items-center justify-center w-8 h-8 rounded border border-white/25 text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-mint shrink-0"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -265,7 +265,7 @@ export function AssistantChatbot({ onNavigate }: AssistantChatbotProps) {
         aria-expanded={open}
         aria-controls="ka-chatbot-panel"
         onClick={() => setOpen((prev) => !prev)}
-        className="inline-flex items-center gap-2 px-4 py-2.5 sm:py-3 rounded-full bg-light-primary text-light-on-primary border border-light-primary-container type-label-sm sm:type-label-lg hover:bg-light-primary-container transition-colors shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
+        className="inline-flex items-center gap-2 px-4 py-2.5 sm:py-3 rounded-full surface-brand-band text-white border border-white/15 type-label-sm sm:type-label-lg hover:brightness-110 transition-all shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
       >
         <MessageSquare className="w-4 h-4 shrink-0 text-brand-mint" strokeWidth={1.75} aria-hidden="true" />
         <span>Chat Support</span>

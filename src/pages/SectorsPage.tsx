@@ -55,7 +55,7 @@ export function SectorsPage({ onNavigate }: SectorsPageProps) {
                       : 'bg-light-surface-container-lowest border-light-outline-variant text-light-on-surface hover:border-light-primary'
                   }`}
                 >
-                  <span className={isSelected ? 'text-brand-mint shrink-0' : 'text-light-primary shrink-0'}>
+                  <span className={isSelected ? 'text-light-on-primary shrink-0' : 'text-light-primary shrink-0'}>
                     <PracticeIcon name={sector.icon} className="w-5 h-5" />
                   </span>
                   <span className="type-title-md leading-tight">{sector.name}</span>

@@ -36,12 +36,37 @@ export default function App() {
   const [route, setRoute] = useState<PageRoute>(() =>
     resolveRouteFromPath(window.location.pathname)
   );
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try {
+      return localStorage.getItem('kaa-theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
   const [presetCategory, setPresetCategory] = useState<string | undefined>(undefined);
   const [presetPartnerId, setPresetPartnerId] = useState<string | undefined>(undefined);
 
   useEffect(() => {
     document.title = PAGE_TITLES[route];
   }, [route]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    try {
+      localStorage.setItem('kaa-theme', theme);
+    } catch {
+      // Ignore storage restrictions
+    }
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
 
   useEffect(() => {
     function handlePopState() {
@@ -105,7 +130,12 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
       <LaunchSplash />
-      <Header activeRoute={route} onNavigate={navigate} />
+      <Header
+        activeRoute={route}
+        onNavigate={navigate}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
       <main className="flex-1 animate-ka-enter" key={route}>
         {renderPage()}
       </main>

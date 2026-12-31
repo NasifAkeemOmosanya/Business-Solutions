@@ -21,6 +21,15 @@
       href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&family=Lato:wght@400;700&family=Red+Hat+Mono:wght@500&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('kaa-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
     <div id="root"></div>

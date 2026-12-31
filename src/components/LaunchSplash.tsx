@@ -49,7 +49,7 @@ export function LaunchSplash({ onComplete }: LaunchSplashProps) {
             cx="56"
             cy="56"
             r="50"
-            stroke="#DDE5DC"
+            stroke="var(--color-light-surface-variant)"
             strokeWidth="2.5"
           />
         </svg>
@@ -65,7 +65,7 @@ export function LaunchSplash({ onComplete }: LaunchSplashProps) {
             cx="56"
             cy="56"
             r="50"
-            stroke="#0E3A23"
+            stroke="var(--color-light-primary)"
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeDasharray="96 220"

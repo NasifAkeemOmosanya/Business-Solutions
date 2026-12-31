@@ -296,12 +296,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
       {/* Consultation Callout */}
       <section className="max-w-7xl mx-auto w-full px-4 lg:px-6 py-12 lg:py-16">
-        <div className="bg-light-primary text-light-on-primary rounded-md p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="surface-brand-band border border-white/10 rounded-md p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 flex flex-col gap-3">
-            <h2 className="type-headline-lg text-light-on-primary text-balance">
+            <h2 className="type-headline-lg text-white text-balance">
               Need timely legal counsel for an upcoming transaction or dispute?
             </h2>
-            <p className="type-body-lg text-light-on-primary/90 max-w-prose">
+            <p className="type-body-lg text-white/90 max-w-prose">
               Schedule an in-person or virtual appointment with a partner, or submit a confidential consultation brief directly to our intake desk.
             </p>
           </div>
@@ -317,7 +317,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <button
               type="button"
               onClick={() => onNavigate('consult')}
-              className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded border border-light-on-primary/70 text-light-on-primary type-label-lg hover:bg-light-primary-container transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded border border-white/65 text-white type-label-lg hover:bg-white/10 transition-colors whitespace-nowrap"
             >
               <span>Start Consultation</span>
             </button>
