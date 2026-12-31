@@ -1,0 +1,1 @@
+Make the app real, mobile responsive, fast and optimize it. You can hotlink images from the html
