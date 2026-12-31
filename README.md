@@ -1,0 +1,1 @@
+A professional web app solution and administrative dashboard for a law firm in Nigeria. The website is ready and the admin. dashboard is still under works and would be pushed as soon as it is completely impleented.
