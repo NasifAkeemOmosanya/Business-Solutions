@@ -70,9 +70,6 @@ export function Footer({ onNavigate }: FooterProps) {
         <div className="flex flex-col gap-2.5">
           <h3 className="type-label-lg text-white">Opening Hours</h3>
           <p className="type-body-sm text-white/85">{FIRM_INFO.hours}</p>
-          <p className="type-body-sm text-white/75">
-            Abuja Office: Maitama, Abuja FCT
-          </p>
         </div>
       </div>
 

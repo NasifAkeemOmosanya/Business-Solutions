@@ -25,7 +25,7 @@ export const FIRM_INFO = {
   tagline: 'Legal Practitioners & Consultants',
   established: 2004,
   summary:
-    'Legal Practitioners & Consultants delivering corporate, regulatory, and litigation counsel across Lagos, Abuja, and West Africa.',
+    'Legal Practitioners & Consultants delivering corporate, regulatory, and litigation counsel across Lagos and West Africa.',
   lagosAddress: '12 Sule Abuka Street, Off Opebi Road, Opebi, Ikeja, Lagos State.',
   abujaAddress: 'Suite 402, Heritage House, Maitama, Abuja FCT.',
   phones: '0813 492 9648 / 0818 317 8027',

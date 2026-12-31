@@ -14,14 +14,14 @@ import { BookAppointmentsPage } from './pages/BookAppointmentsPage';
 import { ConsultPage } from './pages/ConsultPage';
 
 const PAGE_TITLES: Record<PageRoute, string> = {
-  home: 'Kolade Akinyele & Associates — Legal Practitioners & Consultants',
-  services: 'Our Services — Kolade Akinyele & Associates',
-  'practice-areas': 'Practice Areas — Kolade Akinyele & Associates',
-  sectors: 'Sectors — Kolade Akinyele & Associates',
-  about: 'About Us — Kolade Akinyele & Associates',
-  contact: 'Contact Us — Kolade Akinyele & Associates',
-  book: 'Book Appointments — Kolade Akinyele & Associates',
-  consult: 'Consult — Kolade Akinyele & Associates',
+  home: 'Kolade Akinyele & Associates | Global Law Firm',
+  services: 'Our Services — Kolade Akinyele & Associates | Global Law Firm',
+  'practice-areas': 'Practice Areas — Kolade Akinyele & Associates | Global Law Firm',
+  sectors: 'Sectors — Kolade Akinyele & Associates | Global Law Firm',
+  about: 'About Us — Kolade Akinyele & Associates | Global Law Firm',
+  contact: 'Contact Us — Kolade Akinyele & Associates | Global Law Firm',
+  book: 'Book Appointments — Kolade Akinyele & Associates | Global Law Firm',
+  consult: 'Consult — Kolade Akinyele & Associates | Global Law Firm',
 };
 
 function resolveRouteFromPath(pathname: string): PageRoute {

@@ -16,7 +16,7 @@ const NAV_LINKS: { route: PageRoute; label: string }[] = [
   { route: 'practice-areas', label: 'Practice Areas' },
   { route: 'sectors', label: 'Sectors' },
   { route: 'about', label: 'About Us' },
-  { route: 'contact', label: 'Contact' },
+  { route: 'contact', label: 'Contact Us' },
 ];
 
 export function Header({ activeRoute, onNavigate, theme, onToggleTheme }: HeaderProps) {

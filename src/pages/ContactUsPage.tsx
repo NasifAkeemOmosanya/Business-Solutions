@@ -106,19 +106,6 @@ export function ContactUsPage() {
 
           <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-2.5">
             <div className="flex items-center gap-2.5 text-light-primary">
-              <MapPin className="w-5 h-5 shrink-0" aria-hidden="true" />
-              <h2 className="type-headline-md text-light-on-surface">Abuja Chambers</h2>
-            </div>
-            <p className="type-body-md text-light-on-surface-variant leading-relaxed">
-              {FIRM_INFO.abujaAddress}
-            </p>
-            <p className="type-body-sm text-light-on-surface-variant">
-              Direct regulatory desk for CBN, SEC, NERC, and federal appellate matters.
-            </p>
-          </article>
-
-          <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-2.5">
-            <div className="flex items-center gap-2.5 text-light-primary">
               <Clock className="w-5 h-5 shrink-0" aria-hidden="true" />
               <h2 className="type-headline-md text-light-on-surface">Opening Hours</h2>
             </div>
